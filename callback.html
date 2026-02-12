@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickBooks Authorization Complete</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: 0 auto; }
+        .code { background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace; word-break: break-all; }
+        .success { color: green; font-size: 24px; }
+    </style>
+</head>
+<body>
+    <h1 class="success">✓ Authorization Successful!</h1>
+    <p>Copy the authorization code below and paste it into the terminal:</p>
+    <div class="code" id="code">Loading...</div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const state = params.get('state');
+        const realmId = params.get('realmId');
+        
+        if (code) {
+            document.getElementById('code').textContent = 
+                `Authorization Code: ${code}\n\nRealm ID: ${realmId}\n\nState: ${state}`;
+            
+            // Also try to send it to localhost (won't work due to CORS, but worth a try)
+            fetch(`http://localhost:3000/callback?${window.location.search.substring(1)}`)
+                .catch(() => console.log('Could not reach localhost'));
+        } else {
+            document.getElementById('code').textContent = 'No authorization code received';
+        }
+    </script>
+</body>
+</html>
